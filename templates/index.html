@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Stock Dashboard</h1>
+
+        <table>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Symbol</th>
+
+                <th>Date</th>
+
+                <th>Open</th>
+
+                <th>Close</th>
+
+                <th>Return %</th>
+
+            </tr>
+
+            {% for stock in stocks %}
+
+            <tr>
+
+                <td>{{ stock.id }}</td>
+
+                <td>{{ stock.symbol }}</td>
+
+                <td>{{ stock.date }}</td>
+
+                <td>{{ stock.open }}</td>
+
+                <td>{{ stock.close }}</td>
+
+                <td>{{ stock.daily_return }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

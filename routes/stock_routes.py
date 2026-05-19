@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, render_template
+from flask import Blueprint, jsonify, render_template, request, redirect
 from models import db, Stock
 from services.stock_service import fetch_stock_data
 
@@ -53,32 +53,56 @@ def fetch_stocks():
     })
 
 
-# GET ALL STOCKS
-@stock_bp.route('/stocks')
-def get_stocks():
+# ADD STOCK
+@stock_bp.route('/add-stock', methods=['POST'])
+def add_stock():
 
-    stocks = Stock.query.all()
+    symbol = request.form['symbol']
 
-    result = []
+    open_price = float(request.form['open'])
 
-    for stock in stocks:
+    close_price = float(request.form['close'])
 
-        result.append({
+    daily_return = (
+        (close_price - open_price) / open_price
+    ) * 100
 
-            "id": stock.id,
+    stock = Stock(
 
-            "symbol": stock.symbol,
+        symbol=symbol,
 
-            "date": stock.date,
+        open=open_price,
 
-            "open": stock.open,
+        close=close_price,
 
-            "close": stock.close,
+        daily_return=round(daily_return, 2)
+    )
 
-            "daily_return": stock.daily_return
-        })
+    db.session.add(stock)
 
-    return jsonify(result)
+    db.session.commit()
+
+    return redirect('/')
+
+
+# UPDATE STOCK
+@stock_bp.route('/update/<int:id>')
+def update_stock(id):
+
+    stock = Stock.query.get(id)
+
+    if stock:
+
+        stock.close = stock.close + 10
+
+        stock.daily_return = round(
+            ((stock.close - stock.open) / stock.open) * 100,
+            2
+        )
+
+        db.session.commit()
+
+    return redirect('/')
 
 
 # DELETE STOCK
@@ -93,10 +117,4 @@ def delete_stock(id):
 
         db.session.commit()
 
-        return jsonify({
-            "message": "Deleted Successfully"
-        })
-
-    return jsonify({
-        "message": "Stock Not Found"
-    })
+    return redirect('/')

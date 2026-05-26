@@ -1,107 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Stock Dashboard</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
+    <title>TSLA Stock Dashboard</title>
 </head>
-
 <body>
 
-    <div class="container">
+    <h1>Tesla Stock Dashboard</h1>
 
-        <h1>Stock Dashboard CRUD</h1>
-
-        <!-- ADD STOCK FORM -->
-
-        <form action="/add-stock" method="POST" class="form-box">
-
-            <input type="text"
-                   name="symbol"
-                   placeholder="Symbol"
-                   required>
-
-            <input type="number"
-                   step="0.01"
-                   name="open"
-                   placeholder="Open Price"
-                   required>
-
-            <input type="number"
-                   step="0.01"
-                   name="close"
-                   placeholder="Close Price"
-                   required>
-
-            <button type="submit">
-                Add Stock
-            </button>
-
-        </form>
-
-        <table>
-
-            <tr>
-
-                <th>ID</th>
-
-                <th>Symbol</th>
-
-                <th>Open</th>
-
-                <th>Close</th>
-
-                <th>Return %</th>
-
-                <th>Actions</th>
-
-            </tr>
-
-            {% for stock in stocks %}
-
-            <tr>
-
-                <td>{{ stock.id }}</td>
-
-                <td>{{ stock.symbol }}</td>
-
-                <td>{{ stock.open }}</td>
-
-                <td>{{ stock.close }}</td>
-
-                <td>{{ stock.daily_return }}</td>
-
-                <td>
-
-                    <a href="/update/{{ stock.id }}">
-                        Update
-                    </a>
-
-                    |
-
-                    <a href="/delete/{{ stock.id }}">
-                        Delete
-                    </a>
-
-                </td>
-
-            </tr>
-
-            {% endfor %}
-
-        </table>
-
-    </div>
+    <a href="/predict">
+        <button>Predict Next Day Stock Price</button>
+    </a>
 
 </body>
-
 </html>

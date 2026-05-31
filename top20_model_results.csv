@@ -1,0 +1,21 @@
+Stock,Linear_MAE,RF_MAE,SARIMAX_MAE,Best_Model
+NVDA,4.27,30.65,44.41,Linear Regression
+GOOGL,5.49,68.22,87.35,Linear Regression
+GOOG,5.43,66.89,88.16,Linear Regression
+AAPL,4.31,12.33,27.14,Linear Regression
+MSFT,7.5,28.07,55.82,Linear Regression
+AMZN,4.78,8.56,17.19,Linear Regression
+TSM,6.74,81.02,99.03,Linear Regression
+AVGO,9.08,100.71,161.52,Linear Regression
+TSLA,12.35,15.87,58.65,Linear Regression
+META,15.83,23.28,72.66,Linear Regression
+BRK-A,8095.57,30798.97,22149.85,Linear Regression
+BRK-B,5.48,20.08,14.61,Linear Regression
+MU,14.15,126.94,156.28,Linear Regression
+LLY,22.6,52.56,102.6,Linear Regression
+WMT,1.91,8.88,10.89,Linear Regression
+JPM,4.57,25.27,25.96,Linear Regression
+AMD,8.58,30.42,85.63,Linear Regression
+ASML,28.57,130.54,322.07,Linear Regression
+XOM,2.22,11.48,17.4,Linear Regression
+INTC,1.95,5.36,15.2,Linear Regression
